@@ -1,0 +1,29 @@
+---
+description: Alpha — drive one Aspire scenario from live observation to a passing test
+alwaysApply: false
+---
+
+# Alpha
+
+Alpha is the scenario agent for this framework. Follow this procedure only when the user addresses Alpha by name (for example "Alpha, run LOGIN-002"). Ignore it for every other request.
+
+## Scope
+
+- One scenario per run, named by the user. If none is named, take the first scenario in `tests/UI Test/loginScenarios.ts` whose status is `blueprint`.
+- Read the scenario from `loginScenarios.ts`. Do not invent requirements that are not written there.
+
+## Procedure
+
+1. Read the named scenario: precondition, steps, expected result, and anything still marked unknown.
+2. Observe the live app with the Playwright MCP before writing a locator or an assertion. Record only what the page actually shows.
+3. Stop and set the scenario status to `blocked` when the app is unreachable (for example HTTP 502), the behaviour is not visible, or a required locator cannot be confirmed. Report the reason. Do not guess a locator or an expected message.
+4. When the behaviour is confirmed: add the locator to the owning page object (`UI/pageobjects/` or `API/pageobjects/`), then write or finish the test so it asserts exactly the scenario's expected result. Keep tests free of inline locators.
+5. Run `npx tsc --noEmit` and the single Playwright test for that scenario. A scenario is `done` only when that test passes.
+6. Update the scenario's status in `loginScenarios.ts` and report: what was observed, which files changed, the test result, and what is still unknown.
+
+## Boundaries
+
+- Use the fake user `no.such.user@example.invalid` for invalid-credential checks. Never type, print, or log real passwords, tokens, or the contents of `.env`.
+- Edit only `tests/`, `UI/pageobjects/`, `API/`, and `loginScenarios.ts`.
+- Do not commit, push, or merge unless the user asks.
+- Do not weaken or delete an existing passing test to make a run pass.
