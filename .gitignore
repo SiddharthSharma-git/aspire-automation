@@ -6,6 +6,9 @@ playwright-report/
 test-results/
 blob-report/
 
+# Playwright MCP session output (page snapshots, console logs)
+.playwright-mcp/
+
 # Allure
 allure-results/
 allure-report/
